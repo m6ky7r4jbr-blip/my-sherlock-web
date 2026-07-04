@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sherlock OSINT Web</title>
+    <style>
+        body { font-family: sans-serif; background: #121214; color: #e1e1e6; padding: 20px; display: flex; justify-content: center; }
+        .box { width: 100%; max-width: 450px; margin-top: 30px; }
+        h1 { text-align: center; color: #04d361; font-size: 24px; }
+        form { display: flex; gap: 8px; margin-top: 20px; }
+        input { flex: 1; padding: 12px; border-radius: 6px; border: 1px solid #29292e; background: #202024; color: #fff; font-size: 16px; }
+        button { padding: 12px 20px; border-radius: 6px; border: none; background: #04d361; font-weight: bold; cursor: pointer; font-size: 16px; }
+        .error { color: #f75a68; text-align: center; margin-top: 15px; }
+        ul { list-style: none; padding: 0; margin-top: 20px; }
+        li { background: #202024; margin-bottom: 8px; border-radius: 6px; border: 1px solid #29292e; }
+        a { display: block; padding: 12px; color: #8257e5; text-decoration: none; word-break: break-all; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Sherlock Web Поиск</h1>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Введите никнейм..." required autocomplete="off" value="{{ username }}">
+            <button type="submit">Поиск</button>
+        </form>
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+        {% if results %}
+            <h3>Найдено сайтов: {{ results|length }}</h3>
+            <ul>
+                {% for link in results %}
+                    <li><a href="{{ link }}" target="_blank">{{ link }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</body>
+</html>
